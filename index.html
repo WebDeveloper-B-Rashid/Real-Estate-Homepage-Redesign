@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeLiving | Find Your Community</title>
+    <meta name="description" content="Find your dream home in a community you love. Interactive listings, lifestyle photos, and mortgage tools.">
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary: #1e293b; /* Deep Navy */
+            --accent: #c0a062; /* Gold/Bronze */
+            --accent-hover: #a3884d;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            font-weight: 500;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: white;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(25, 50, 52, 0.5), rgba(25, 50, 52, 0.5)), 
+                        url('https://images.unsplash.com/photo-1505843513577-22bb7d21e455?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bHV4dXJ5JTIwaG91c2V8ZW58MHx8MHx8fDA%3D') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            display: flex;
+            gap: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+        }
+
+        .search-bar input, .search-bar select {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            flex: 1;
+            font-family: inherit;
+            min-width: 150px;
+        }
+
+        /* --- Community Lifestyle --- */
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .lifestyle-card {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 350px;
+            group: cursor-pointer;
+        }
+
+        .lifestyle-card img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .lifestyle-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .lifestyle-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .lifestyle-overlay h3 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        /* --- Featured Listings --- */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .listing-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .listing-img-wrapper {
+            position: relative;
+            height: 250px;
+        }
+
+        .listing-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .listing-content {
+            padding: 25px;
+        }
+
+        .listing-price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .listing-details {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        .listing-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Interactive Mortgage Calculator --- */
+        .calculator-section {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .calculator-section h2, .calculator-section p {
+            color: white;
+        }
+        
+        .calculator-section .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .calc-wrapper {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            color: var(--text-dark);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .calc-inputs label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .calc-result {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .monthly-payment {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(192, 160, 98, 0.1);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 70px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- Toast Notification --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary);
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* --- Responsive Media Queries --- */
+        @media (max-width: 900px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .calc-wrapper { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                display: none;
+            }
+            .nav-links.active { display: flex; }
+            .hero { height: auto; padding: 100px 0; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Luxe<span>Living</span></a>
+                <div class="mobile-toggle" id="mobile-toggle">
+                    &#9776;
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#listings">Listings</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#calculator">Calculator</a></li>
+                    <li><a href="#contact" class="btn btn-accent">Book Consultation</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Find Your Place in a Community You Love</h1>
+            <p>Discover homes that match your lifestyle. From downtown lofts to quiet suburban retreats, we help you find more than just a house.</p>
+            
+            <form class="search-bar" onsubmit="event.preventDefault(); window.location.href='#listings';">
+                <select aria-label="Property Type">
+                    <option value="">Property Type</option>
+                    <option value="house">House</option>
+                    <option value="condo">Condo</option>
+                    <option value="townhouse">Townhouse</option>
+                </select>
+                <select aria-label="Location">
+                    <option value="">Neighborhood</option>
+                    <option value="downtown">Downtown</option>
+                    <option value="westside">West Side</option>
+                    <option value="suburbs">The Suburbs</option>
+                </select>
+                <input type="number" placeholder="Max Price ($)">
+                <button type="submit" class="btn">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Community Lifestyle Section -->
+    <section id="community" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Live the Lifestyle</h2>
+                <p class="section-subtitle">It's not just about the square footage. Explore the vibrant communities, parks, and local amenities that make our neighborhoods special.</p>
+            </div>
+
+            <div class="lifestyle-grid">
+                <!-- Card 1 -->
+                <div class="lifestyle-card">
+                    <img src="https://images.unsplash.com/photo-1738130091478-d978b6563542?q=80&w=875&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Local Coffee Shop">
+                    <div class="lifestyle-overlay">
+                        <h3>Local Cafes & Dining</h3>
+                        <p>Walk to top-rated brunch spots and coffee roasters.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="lifestyle-card">
+                    <img src="https://images.unsplash.com/photo-1760162510261-bc252eb6d7ff?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Community Park">
+                    <div class="lifestyle-overlay">
+                        <h3>Parks & Recreation</h3>
+                        <p>Miles of hiking trails and green spaces right at your doorstep.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="lifestyle-card">
+                    <img src="https://skoodos.com/public/blog_images/list-of-top-10-best-schools-in-gwalior-for-admissions-2023-2024-600x400.jpg" alt="Top Rated Schools">
+                    <div class="lifestyle-overlay">
+                        <h3>Top-Rated Schools</h3>
+                        <p>Access to award-winning educational institutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section id="listings" class="section-padding" style="background-color: white;">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Featured Properties</h2>
+                <p class="section-subtitle">Hand-picked selections for the discerning buyer.</p>
+            </div>
+
+            <div class="listings-grid">
+                <!-- Listing 1 -->
+                <article class="listing-card">
+                    <div class="listing-img-wrapper">
+                        <span class="listing-tag">For Sale</span>
+                        <img style="height: 260px;" src="https://ssl.cdn-redfin.com/photo/180/mbphotov3/849/genMid.1324849_C.jpg" alt="Modern Family Home">
+                    </div>
+                    <div class="listing-content">
+                        <h3>124 Maple Avenue</h3>
+                        <div class="listing-price">$850,000</div>
+                        <div class="listing-details">
+                            <span>4 Beds</span>
+                            <span>3 Baths</span>
+                            <span>2,500 sqft</span>
+                        </div>
+                        <p>Modern open-concept living with a renovated kitchen and backyard oasis.</p>
+                        <br>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </article>
+
+                <!-- Listing 2 -->
+                <article class="listing-card">
+                    <div class="listing-img-wrapper">
+                        <span class="listing-tag">New</span>
+                        <img style="height: 260px;" src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/304009042.jpg?k=9a706c119e4abe7a7bda01ebdaed68a981054f5e028307cd712a397d8ba6683c&o=" alt="Luxury Condo">
+                    </div>
+                    <div class="listing-content">
+                        <h3>550 Central Loft</h3>
+                        <div class="listing-price">$425,000</div>
+                        <div class="listing-details">
+                            <span>2 Beds</span>
+                            <span>2 Baths</span>
+                            <span>1,200 sqft</span>
+                        </div>
+                        <p>Downtown luxury with floor-to-ceiling windows and city views.</p>
+                        <br>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </article>
+
+                <!-- Listing 3 -->
+                <article class="listing-card">
+                    <div class="listing-img-wrapper">
+                        <span class="listing-tag">For Sale</span>
+                        <img style="height: 260px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_kL3cvdOwmzNX65eJNBDMtN0oZtD_H-jdEg&s" alt="Suburban Home">
+                    </div>
+                    <div class="listing-content">
+                        <h3>89 Oak Creek Drive</h3>
+                        <div class="listing-price">$620,000</div>
+                        <div class="listing-details">
+                            <span>3 Beds</span>
+                            <span>2.5 Baths</span>
+                            <span>1,800 sqft</span>
+                        </div>
+                        <p>Quiet cul-de-sac location perfect for families. Large fenced yard.</p>
+                        <br>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="#" class="btn btn-accent">View All Listings</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Mortgage Calculator -->
+    <section id="calculator" class="section-padding calculator-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Mortgage Calculator</h2>
+                <p class="section-subtitle">Estimate your monthly payment and plan your future with confidence.</p>
+            </div>
+
+            <div class="calc-wrapper">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="price">Home Price ($)</label>
+                        <input type="number" id="price" value="450000">
+                    </div>
+                    <div class="input-group">
+                        <label for="down">Down Payment ($)</label>
+                        <input type="number" id="down" value="90000">
+                    </div>
+                    <div class="input-group">
+                        <label for="interest">Interest Rate (%)</label>
+                        <input type="number" id="interest" value="6.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="years">Loan Term (Years)</label>
+                        <input type="number" id="years" value="30">
+                    </div>
+                    <button class="btn btn-accent" style="width: 100%;" id="calc-btn">Calculate Payment</button>
+                </div>
+                <div class="calc-result">
+                    <h4>Estimated Monthly Payment</h4>
+                    <div class="monthly-payment" id="result">$2,275</div>
+                    <p style="font-size: 0.9rem; color: #64748b;">*Principal & Interest only. Taxes and insurance not included.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Let's Find Your Dream Home</h3>
+                    <p style="margin-bottom: 30px; color: var(--text-gray);">
+                        Ready to start your journey? Contact us today for a free consultation. Whether you're buying, selling, or just exploring, we're here to help.
+                    </p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">&#9993;</div>
+                        <div>
+                            <strong>Email Us</strong><br>
+                            hello@luxeliving.com
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">&#128222;</div>
+                        <div>
+                            <strong>Call Us</strong><br>
+                            (555) 123-4567
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">&#128205;</div>
+                        <div>
+                            <strong>Visit Us</strong><br>
+                            123 Market Street, Suite 400<br>
+                            Cityville, ST 12345
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">How can we help?</label>
+                            <textarea id="message" required placeholder="I'm interested in..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="color: white;">Luxe<span>Living</span></a>
+                    <p style="margin-top: 15px; line-height: 1.6;">
+                        Redefining real estate with a focus on community, lifestyle, and integrity. Your dream home awaits.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#listings">Properties</a></li>
+                        <li><a href="#community">Neighborhoods</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#calculator">Mortgage Calculator</a></li>
+                        <li><a href="#">Buying Guide</a></li>
+                        <li><a href="#">Selling Guide</a></li>
+                        <li><a href="#">Market Trends</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+                    <p style="margin-bottom: 15px;">Subscribe for the latest listings and market news.</p>
+                    <form onsubmit="event.preventDefault();" style="display: flex; gap: 5px;">
+                        <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 4px; border: none; width: 100%;">
+                        <button class="btn btn-accent" style="padding: 10px;">&rarr;</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 LuxeLiving Real Estate. All rights reserved. | Developer B. Rashid. | </p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast">Message sent successfully!</div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Mortgage Calculator Logic
+        const calcBtn = document.getElementById('calc-btn');
+        const resultDisplay = document.getElementById('result');
+
+        function calculateMortgage() {
+            const price = parseFloat(document.getElementById('price').value);
+            const down = parseFloat(document.getElementById('down').value);
+            const interest = parseFloat(document.getElementById('interest').value);
+            const years = parseFloat(document.getElementById('years').value);
+
+            if (isNaN(price) || isNaN(down) || isNaN(interest) || isNaN(years)) {
+                resultDisplay.textContent = "Invalid Input";
+                return;
+            }
+
+            const principal = price - down;
+            const monthlyInterest = (interest / 100) / 12;
+            const numberOfPayments = years * 12;
+
+            // Mortgage Formula: M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1 ]
+            let monthlyPayment = 0;
+            
+            if (interest === 0) {
+                monthlyPayment = principal / numberOfPayments;
+            } else {
+                monthlyPayment = principal * (monthlyInterest * Math.pow(1 + monthlyInterest, numberOfPayments)) / (Math.pow(1 + monthlyInterest, numberOfPayments) - 1);
+            }
+
+            // Format Currency
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0
+            });
+
+            resultDisplay.textContent = formatter.format(monthlyPayment);
+        }
+
+        calcBtn.addEventListener('click', calculateMortgage);
+        
+        // Calculate on load for default values
+        window.addEventListener('load', calculateMortgage);
+
+        // Contact Form Handling (No Alert)
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Show Toast
+                toast.className = "show";
+                
+                // Reset Form
+                contactForm.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+
+                // Hide Toast after 3 seconds
+                setTimeout(function(){ 
+                    toast.className = toast.className.replace("show", ""); 
+                }, 3000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
